@@ -1,15 +1,18 @@
 version: "3.8"
+
 services:
   25rp18841_web:
     build: .
+    container_name: 25rp18841_web
     ports:
-      - "8080:80"
+      - "8000:80"       # Changed from 8080 to avoid conflict with Jenkins
     depends_on:
       - 25rp18841_db
     restart: unless-stopped
 
   25rp18841_db:
     image: mysql:8.0
+    container_name: 25rp18841_db
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: 25rp18841_shareride_db
@@ -20,6 +23,7 @@ services:
 
   25rp18841_phpmyadmin:
     image: phpmyadmin/phpmyadmin
+    container_name: 25rp18841_phpmyadmin
     environment:
       PMA_HOST: 25rp18841_db
       MYSQL_ROOT_PASSWORD: rootpassword
